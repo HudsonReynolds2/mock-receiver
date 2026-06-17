@@ -1,0 +1,18 @@
+services:
+  test-receiver:
+    build: .
+    container_name: wav-test-receiver
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      # keep every test clip regardless of length
+      MIN_RECORDING_DURATION_SEC: "0"
+      # roll a new file at ~20 s; raise if you want fewer, larger files
+      MAX_RECORDING_DURATION_SEC: "120"
+      # only used if the stream never sends a RIFF/WAVE header itself
+      AUDIO_SAMPLE_RATE: "48000"
+      AUDIO_NUM_CHANNELS: "1"
+      AUDIO_BITS_PER_SAMPLE: "16"
+    restart: unless-stopped
